@@ -11,6 +11,15 @@ def db():
     return current_app.config["get_conn"]()
 
 
+@bp.get("/")
+def home():
+    return jsonify({
+        "status": "ok",
+        "message": "Library Management API is running.",
+        "health_check": "/health"
+    })
+
+
 @bp.get("/health")
 def health():
     return jsonify({"status": "ok"})
